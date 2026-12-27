@@ -29,7 +29,7 @@ $('acompData').onchange=renderAcompanhamento;$('acompFunc').onchange=renderAcomp
 const rapId='407ca514-b383-4051-bcc5-9283bc528c81';
 const rapAllowed=()=>session?.role==='func' && String(session.id)===rapId;
 const rapRows=$('rapRows');
-function rapCents(v){const t=v.trim().replace(/^R\\$\\s*/,'');if(!/^\\d+(?:[,.]\\d{1,2})?$/.test(t))return null;const [a,b='']=t.replace(',','.').split('.');const n=Number(a)*100+Number(b.padEnd(2,'0'));return Number.isSafeInteger(n)&&n>0?n:null}
+function rapCents(v){const t=v.trim().replace(/^R\$\s*/,'');if(!/^\d+(?:[,.]\d{1,2})?$/.test(t))return null;const [a,b='']=t.replace(',','.').split('.');const n=Number(a)*100+Number(b.padEnd(2,'0'));return Number.isSafeInteger(n)&&n>0?n:null}
 function rapCalc(){let total=0;rapRows.querySelectorAll('input').forEach(i=>{total+=rapCents(i.value)||0});$('rapTotal').textContent=brl(total/100)}
 function rapNumber(){rapRows.querySelectorAll('.rapNum').forEach((n,i)=>n.textContent=(i+1)+' - ')}
 function rapAdd(focus=true){const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:8px;margin:8px 0';row.innerHTML='<span class="rapNum"></span><input inputmode="decimal" placeholder="0,00" style="flex:1;min-width:0"><button type="button" class="remove">×</button>';const i=row.querySelector('input');i.oninput=()=>{saleDraft=true;rapCalc()};i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!rapCents(i.value))return;const next=row.nextElementSibling;if(next)next.querySelector('input').focus();else rapAdd()}};row.querySelector('button').onclick=()=>{row.remove();if(!rapRows.children.length)rapAdd(false);rapNumber();rapCalc();saleDraft=true};rapRows.appendChild(row);rapNumber();if(focus)i.focus()}
